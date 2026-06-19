@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM-Theory Sample Visualizer</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+  <div id="sidebar">
+    <div id="sidebar-header">
+      <h1>MM-Theory Visualizer</h1>
+      <p>Drag sliders to see how each hyperparameter shapes the 2D sample distribution.</p>
+    </div>
+
+    <div class="eq-box">
+      <div class="eq-line">
+        <span class="hl-x">x</span><sup>μ</sup> = <span class="hl-x">λ<sub>x</sub></span>(g<sup>μ</sup> + <span class="hl-x">β<sub>x</sub></span>u<sub>x</sub><sup>μ</sup>)(<span class="hl-shared">s</span><sup>★</sup> + <span class="hl-x">β̃<sub>x</sub></span>s<sub>x</sub><sup>★</sup>) + <span class="hl-x">Δ<sub>x</sub></span>ξ<sub>x</sub><sup>μ</sup>
+      </div>
+      <div class="eq-line">
+        <span class="hl-y">y</span><sup>μ</sup> = <span class="hl-y">λ<sub>y</sub></span>(g<sup>μ</sup> + <span class="hl-y">β<sub>y</sub></span>u<sub>y</sub><sup>μ</sup>)(<span class="hl-shared">s</span><sup>★</sup> + <span class="hl-y">β̃<sub>y</sub></span>s<sub>y</sub><sup>★</sup>) + <span class="hl-y">Δ<sub>y</sub></span>ξ<sub>y</sub><sup>μ</sup>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">λ — global scale</div>
+      <div class="param-row">
+        <div class="param-group">
+          <div class="param-label">
+            <span class="param-name x-color">λ<sub>x</sub></span>
+            <span class="param-value" id="val-lx">1.00</span>
+          </div>
+          <input type="range" class="x-slider" id="sl-lx" min="0" max="3" step="0.05" value="1">
+        </div>
+        <div class="param-group">
+          <div class="param-label">
+            <span class="param-name y-color">λ<sub>y</sub></span>
+            <span class="param-value" id="val-ly">1.00</span>
+          </div>
+          <input type="range" class="y-slider" id="sl-ly" min="0" max="3" step="0.05" value="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">β — private noise in amplitude</div>
+      <div class="param-row">
+        <div class="param-group">
+          <div class="param-label">
+            <span class="param-name x-color">β<sub>x</sub></span>
+            <span class="param-value" id="val-bx">0.50</span>
+          </div>
+          <input type="range" class="x-slider" id="sl-bx" min="0" max="3" step="0.05" value="0.5">
+        </div>
+        <div class="param-group">
+          <div class="param-label">
+            <span class="param-name y-color">β<sub>y</sub></span>
+            <span class="param-value" id="val-by">0.50</span>
+          </div>
+          <input type="range" class="y-slider" id="sl-by" min="0" max="3" step="0.05" value="0.5">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">β̃ — private noise in signal</div>
+      <div class="param-row">
+        <div class="param-group">
+          <div class="param-label">
+            <span class="param-name x-color">β̃<sub>x</sub></span>
+            <span class="param-value" id="val-btx">0.50</span>
+          </div>
+          <input type="range" class="x-slider" id="sl-btx" min="0" max="3" step="0.05" value="0.5">
+        </div>
+        <div class="param-group">
+          <div class="param-label">
+            <span class="param-name y-color">β̃<sub>y</sub></span>
+            <span class="param-value" id="val-bty">0.50</span>
+          </div>
+          <input type="range" class="y-slider" id="sl-bty" min="0" max="3" step="0.05" value="0.5">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Δ — additive noise</div>
+      <div class="param-row">
+        <div class="param-group">
+          <div class="param-label">
+            <span class="param-name x-color">Δ<sub>x</sub></span>
+            <span class="param-value" id="val-dx">0.20</span>
+          </div>
+          <input type="range" class="x-slider" id="sl-dx" min="0" max="3" step="0.05" value="0.2">
+        </div>
+        <div class="param-group">
+          <div class="param-label">
+            <span class="param-name y-color">Δ<sub>y</sub></span>
+            <span class="param-value" id="val-dy">0.20</span>
+          </div>
+          <input type="range" class="y-slider" id="sl-dy" min="0" max="3" step="0.05" value="0.2">
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-group">
+        <label for="ctrl-n">Samples (N)</label>
+        <input type="number" id="ctrl-n" min="10" max="5000" step="10" value="500">
+      </div>
+      <div class="ctrl-group">
+        <label for="ctrl-style">Point style</label>
+        <select id="ctrl-style">
+          <option value="dots">Dots</option>
+          <option value="density">Density (hex)</option>
+          <option value="ellipse">+ Std ellipse</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pairs-row">
+      <input type="checkbox" id="chk-pairs" checked>
+      <label for="chk-pairs">Show x<sup>μ</sup>↔y<sup>μ</sup> pair lines</label>
+    </div>
+
+    <div class="btn-row">
+      <button id="btn-reseed" type="button">↻ New seed</button>
+      <button id="btn-reset" type="button">Reset params</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ MAIN ═══════════════════════ -->
+  <div id="main">
+    <div id="plot-header">
+      <h2>Sample scatter — (x<sup>μ</sup>, y<sup>μ</sup>)</h2>
+      <span id="stats"></span>
+    </div>
+    <div id="canvas-wrap">
+      <canvas id="plot"></canvas>
+      <div id="legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#f87171"></div>
+          x<sup>μ</sup> samples
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#60a5fa"></div>
+          y<sup>μ</sup> samples
+        </div>
+        <div class="legend-item legend-note">
+          ellipses: 1σ / 2σ
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
